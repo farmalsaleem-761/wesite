@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreelancePro - Find Best Freelancers & Jobs</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary: #6C5CE7;
+            --secondary: #A8A4FF;
+            --success: #00B894;
+            --danger: #FF7675;
+            --warning: #FDCB6E;
+            --dark: #2D3436;
+            --light: #F5F6FA;
+            --purple-light: #E5E2FF;
+            --gradient: linear-gradient(135deg, #6C5CE7, #A8A4FF);
+            --facebook: #3b5998;
+            --twitter: #1da1f2;
+            --linkedin: #0077b5;
+            --instagram: #e1306c;
+            --youtube: #ff0000;
+            --github: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .nav-link {
+            color: var(--dark) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            padding: 0.5rem 1rem !important;
+            border-radius: 50px;
+            transition: all 0.3s;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            background: var(--purple-light);
+            color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: var(--gradient);
+            color: white !important;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(108,92,231,0.3);
+            color: white;
+        }
+
+        .btn-outline-primary {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            background: transparent;
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--gradient);
+            border-color: transparent;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #F5F6FA 0%, #E5E2FF 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 800px;
+            height: 800px;
+            background: var(--gradient);
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 10s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-title span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-search {
+            background: white;
+            border-radius: 60px;
+            padding: 5px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 600px;
+        }
+
+        .hero-search .input-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-search input {
+            border: none;
+            padding: 15px 25px;
+            border-radius: 60px 0 0 60px;
+            outline: none;
+            flex: 1;
+        }
+
+        .hero-search button {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 40px 0;
+            background: white;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Categories Section */
+        .categories-section {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .category-card {
+            background: var(--light);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            height: 100%;
+            text-decoration: none;
+            display: block;
+            color: inherit;
+            border: none;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 20px 40px rgba(108,92,231,0.3);
+        }
+
+        .category-card:hover .category-icon {
+            background: white;
+            color: var(--primary);
+        }
+
+        .category-card:hover .category-name,
+        .category-card:hover .category-count {
+            color: white;
+        }
+
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--purple-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: var(--primary);
+            transition: all 0.3s;
+        }
+
+        .category-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .category-count {
+            color: #666;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        /* Featured Freelancers */
+        .freelancers-section {
+            padding: 60px 0;
+            background: var(--light);
+        }
+
+        .freelancer-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .freelancer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: var(--gradient);
+            opacity: 0.1;
+        }
+
+        .freelancer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(108,92,231,0.15);
+        }
+
+        .freelancer-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 5px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
+            display: block;
+        }
+
+        .freelancer-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .freelancer-title {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .freelancer-rating {
+            color: #FDCB6E;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .freelancer-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            background: var(--purple-light);
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .freelancer-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .freelancer-price small {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 400;
+        }
+
+        .view-profile-btn {
+            width: 100%;
+            margin-top: 10px;
+            text-align: center;
+            display: inline-block;
+        }
+
+        /* Jobs Section */
+        .jobs-section {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .job-card {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .job-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-color: transparent;
+            transform: translateY(-5px);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .job-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .job-title:hover {
+            color: var(--primary);
+        }
+
+        .job-budget {
+            background: var(--success);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .job-company {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .job-company i {
+            color: var(--primary);
+        }
+
+        .job-description {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .job-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .job-skill {
+            background: var(--light);
+            color: #666;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+        }
+
+        .job-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #999;
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .job-footer i {
+            margin-right: 5px;
+        }
+
+        .apply-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .apply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108,92,231,0.3);
+            color: white;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 60px 0;
+            background: var(--light);
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 30px;
+            height: 100%;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        .step-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .step-description {
+            color: #666;
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            padding: 60px 0;
+            background: white;
+        }
+
+        .testimonial-card {
+            background: var(--light);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            height: 100%;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 5rem;
+            color: var(--primary);
+            opacity: 0.2;
+            font-family: serif;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .testimonial-title {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 60px 0;
+            background: var(--light);
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            height: 100%;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(108,92,231,0.2);
+        }
+
+        .pricing-card.popular {
+            border: 2px solid var(--primary);
+            transform: scale(1.05);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--gradient);
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .pricing-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .pricing-price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .pricing-price small {
+            font-size: 1rem;
+            color: #666;
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+
+        .pricing-features li {
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        .pricing-features i {
+            color: var(--success);
+            margin-right: 10px;
+        }
+
+        .choose-plan-btn {
+            width: 100%;
+            margin-top: 10px;
+            text-align: center;
+            display: inline-block;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            background: var(--gradient);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .cta-text {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            color: var(--primary);
+        }
+
+        .btn-outline-white {
+            border: 2px solid white;
+            color: white;
+            background: transparent;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-outline-white:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer h5 {
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .footer a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .social-icons {
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: all 0.3s;
+            color: white;
+            font-size: 1.2rem;
+            text-decoration: none;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-3px);
+        }
+
+        .social-icons .facebook:hover { background: var(--facebook); }
+        .social-icons .twitter:hover { background: var(--twitter); }
+        .social-icons .linkedin:hover { background: var(--linkedin); }
+        .social-icons .instagram:hover { background: var(--instagram); }
+        .social-icons .youtube:hover { background: var(--youtube); }
+        .social-icons .github:hover { background: var(--github); }
+
+        .newsletter-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 50px;
+            border: none;
+            outline: none;
+            min-width: 200px;
+        }
+
+        .newsletter-form button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .newsletter-form button:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .footer-bottom a {
+            margin: 0 10px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .footer-bottom a:hover {
+            color: var(--primary);
+        }
+
+        /* Login/Signup Modal */
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+        }
+
+        .modal-header {
+            background: var(--gradient);
+            color: white;
+            border-radius: 20px 20px 0 0;
+            border: none;
+            padding: 30px;
+        }
+
+        .modal-header .btn-close {
+            filter: brightness(0) invert(1);
+        }
+
+        .auth-tabs {
+            display: flex;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 30px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #999;
+            transition: all 0.3s;
+        }
+
+        .auth-tab.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .auth-form {
+            padding: 20px;
+        }
+
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-login-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            color: #666;
+            text-decoration: none;
+        }
+
+        .social-login-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(108,92,231,0.3);
+            transition: all 0.3s;
+            z-index: 999;
+            border: none;
+            font-size: 1.2rem;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            background: var(--secondary);
+        }
+
+        /* Toast Notification */
+        .toast-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 10px;
+            padding: 15px 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 9999;
+            border-left: 4px solid var(--primary);
+            animation: slideInRight 0.3s;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+            
+            .cta-buttons .btn-white,
+            .cta-buttons .btn-outline-white {
+                width: 100%;
+                margin: 5px 0;
+                text-align: center;
+            }
+            
+            .hero-search .input-group {
+                flex-direction: column;
+            }
+            
+            .hero-search input,
+            .hero-search button {
+                width: 100%;
+                border-radius: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Back to Top Button -->
+<div class="back-to-top" onclick="scrollToTop()">
+    <i class="fas fa-arrow-up"></i>
+</div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="javascript:void(0)" onclick="scrollToSection('home')">FreelancePro</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="javascript:void(0)" onclick="scrollToSection('home')">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="javascript:void(0)" onclick="scrollToSection('freelancers')">Freelancers</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="javascript:void(0)" onclick="scrollToSection('jobs')">Jobs</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="javascript:void(0)" onclick="scrollToSection('categories')">Categories</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="javascript:void(0)" onclick="scrollToSection('pricing')">Pricing</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="javascript:void(0)" onclick="scrollToSection('contact')">Contact</a>
+                </li>
+            </ul>
+            <div class="d-flex gap-2">
+                <a href="javascript:void(0)" class="btn btn-outline-primary" onclick="openAuthModal('login')">Login</a>
+                <a href="javascript:void(0)" class="btn btn-primary" onclick="openAuthModal('signup')">Sign Up</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="hero-title">
+                    Hire The Best <span>Freelancers</span> For Any Job
+                </h1>
+                <p class="lead mb-4">Find expert freelancers for your projects. From web development to design, we've got you covered.</p>
+                
+                <div class="hero-search mb-4">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="What service are you looking for?" id="searchInput">
+                        <button class="btn btn-primary" onclick="searchJobs()">Search</button>
+                    </div>
+                </div>
+                
+                <div class="d-flex gap-3 flex-wrap">
+                    <span class="badge bg-white text-dark p-3"><i class="fas fa-check-circle text-success me-2"></i>1000+ Projects</span>
+                    <span class="badge bg-white text-dark p-3"><i class="fas fa-check-circle text-success me-2"></i>500+ Freelancers</span>
+                    <span class="badge bg-white text-dark p-3"><i class="fas fa-check-circle text-success me-2"></i>24/7 Support</span>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://img.freepik.com/free-vector/freelancer-working-home_52683-42091.jpg" alt="Hero" class="img-fluid">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-item">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Projects Completed</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-item">
+                    <div class="stat-number">30K+</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-item">
+                    <div class="stat-number">15K+</div>
+                    <div class="stat-label">Expert Freelancers</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-3">
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Countries</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section id="categories" class="categories-section">
+    <div class="container">
+        <h2 class="section-title text-center">Popular Categories</h2>
+        <p class="section-subtitle text-center">Find the perfect freelancer for your project</p>
+        
+        <div class="row">
+            <div class="col-lg-3 col-md-4 col-6 mb-4">
+                <a href="javascript:void(0)" class="category-card" onclick="viewCategory('Web Development')">
+                    <div class="category-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h4 class="category-name">Web Development</h4>
+                    <div class="category-count">2,345 projects</div>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-4">
+                <a href="javascript:void(0)" class="category-card" onclick="viewCategory('Graphic Design')">
+                    <div class="category-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h4 class="category-name">Graphic Design</h4>
+                    <div class="category-count">1,890 projects</div>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-4">
+                <a href="javascript:void(0)" class="category-card" onclick="viewCategory('Mobile Apps')">
+                    <div class="category-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h4 class="category-name">Mobile Apps</h4>
+                    <div class="category-count">1,234 projects</div>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-4">
+                <a href="javascript:void(0)" class="category-card" onclick="viewCategory('SEO & Marketing')">
+                    <div class="category-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h4 class="category-name">SEO & Marketing</h4>
+                    <div class="category-count">987 projects</div>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-4">
+                <a href="javascript:void(0)" class="category-card" onclick="viewCategory('Content Writing')">
+                    <div class="category-icon">
+                        <i class="fas fa-pen"></i>
+                    </div>
+                    <h4 class="category-name">Content Writing</h4>
+                    <div class="category-count">1,567 projects</div>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-4">
+                <a href="javascript:void(0)" class="category-card" onclick="viewCategory('Video Editing')">
+                    <div class="category-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h4 class="category-name">Video Editing</h4>
+                    <div class="category-count">876 projects</div>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-4">
+                <a href="javascript:void(0)" class="category-card" onclick="viewCategory('Data Analysis')">
+                    <div class="category-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4 class="category-name">Data Analysis</h4>
+                    <div class="category-count">654 projects</div>
+                </a>
+            </div>
+            <div class="col-lg-3 col-md-4 col-6 mb-4">
+                <a href="javascript:void(0)" class="category-card" onclick="viewCategory('AI & ML')">
+                    <div class="category-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h4 class="category-name">AI & ML</h4>
+                    <div class="category-count">432 projects</div>
+                </a>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="javascript:void(0)" class="btn btn-outline-primary btn-lg" onclick="viewAllCategories()">View All Categories</a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Freelancers -->
+<section id="freelancers" class="freelancers-section">
+    <div class="container">
+        <h2 class="section-title text-center">Featured Freelancers</h2>
+        <p class="section-subtitle text-center">Top-rated professionals ready to work on your project</p>
+        
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="freelancer-card">
+                    <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="Avatar" class="freelancer-avatar">
+                    <h4 class="freelancer-name">John Doe</h4>
+                    <div class="freelancer-title">Full Stack Developer</div>
+                    <div class="freelancer-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span class="ms-2">4.5</span>
+                    </div>
+                    <div class="freelancer-skills">
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">MongoDB</span>
+                    </div>
+                    <div class="freelancer-price">$45 <small>/ hour</small></div>
+                    <a href="javascript:void(0)" class="btn btn-primary view-profile-btn" onclick="viewFreelancerProfile(1)">View Profile</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="freelancer-card">
+                    <img src="https://randomuser.me/api/portraits/women/1.jpg" alt="Avatar" class="freelancer-avatar">
+                    <h4 class="freelancer-name">Sarah Ahmed</h4>
+                    <div class="freelancer-title">UI/UX Designer</div>
+                    <div class="freelancer-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span class="ms-2">5.0</span>
+                    </div>
+                    <div class="freelancer-skills">
+                        <span class="skill-tag">Figma</span>
+                        <span class="skill-tag">Adobe XD</span>
+                        <span class="skill-tag">Sketch</span>
+                    </div>
+                    <div class="freelancer-price">$50 <small>/ hour</small></div>
+                    <a href="javascript:void(0)" class="btn btn-primary view-profile-btn" onclick="viewFreelancerProfile(2)">View Profile</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="freelancer-card">
+                    <img src="https://randomuser.me/api/portraits/men/2.jpg" alt="Avatar" class="freelancer-avatar">
+                    <h4 class="freelancer-name">Ali Khan</h4>
+                    <div class="freelancer-title">Mobile Developer</div>
+                    <div class="freelancer-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span class="ms-2">4.8</span>
+                    </div>
+                    <div class="freelancer-skills">
+                        <span class="skill-tag">Flutter</span>
+                        <span class="skill-tag">React Native</span>
+                        <span class="skill-tag">iOS</span>
+                    </div>
+                    <div class="freelancer-price">$55 <small>/ hour</small></div>
+                    <a href="javascript:void(0)" class="btn btn-primary view-profile-btn" onclick="viewFreelancerProfile(3)">View Profile</a>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="freelancer-card">
+                    <img src="https://randomuser.me/api/portraits/women/2.jpg" alt="Avatar" class="freelancer-avatar">
+                    <h4 class="freelancer-name">Fatima Zafar</h4>
+                    <div class="freelancer-title">Content Writer</div>
+                    <div class="freelancer-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span class="ms-2">5.0</span>
+                    </div>
+                    <div class="freelancer-skills">
+                        <span class="skill-tag">SEO</span>
+                        <span class="skill-tag">Blogging</span>
+                        <span class="skill-tag">Copywriting</span>
+                    </div>
+                    <div class="freelancer-price">$35 <small>/ hour</small></div>
+                    <a href="javascript:void(0)" class="btn btn-primary view-profile-btn" onclick="viewFreelancerProfile(4)">View Profile</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="javascript:void(0)" class="btn btn-outline-primary btn-lg" onclick="viewAllFreelancers()">View All Freelancers</a>
+        </div>
+    </div>
+</section>
+
+<!-- Jobs Section -->
+<section id="jobs" class="jobs-section">
+    <div class="container">
+        <h2 class="section-title text-center">Latest Jobs</h2>
+        <p class="section-subtitle text-center">Find your next opportunity</p>
+        
+        <div class="job-card" onclick="viewJobDetails(1)">
+            <div class="job-header">
+                <h4 class="job-title">Senior React Developer Needed</h4>
+                <span class="job-budget">$2000-3000</span>
+            </div>
+            <div class="job-company"><i class="fas fa-building me-2"></i>TechCorp Solutions</div>
+            <p class="job-description">Looking for an experienced React developer to build a modern web application with real-time features.</p>
+            <div class="job-skills">
+                <span class="job-skill">React</span>
+                <span class="job-skill">Node.js</span>
+                <span class="job-skill">MongoDB</span>
+                <span class="job-skill">Socket.io</span>
+            </div>
+            <div class="job-footer">
+                <span><i class="far fa-clock me-2"></i>Posted 2 hours ago</span>
+                <span><i class="fas fa-users me-2"></i>12 Proposals</span>
+                <a href="javascript:void(0)" class="apply-btn" onclick="applyForJob(1); event.cancelBubble=true; event.stopPropagation();">Apply Now</a>
+            </div>
+        </div>
+        
+        <div class="job-card" onclick="viewJobDetails(2)">
+            <div class="job-header">
+                <h4 class="job-title">WordPress Developer for E-commerce Site</h4>
+                <span class="job-budget">$1500-2000</span>
+            </div>
+            <div class="job-company"><i class="fas fa-building me-2"></i>E-Shop Solutions</div>
+            <p class="job-description">Need a WordPress expert to set up an e-commerce website with WooCommerce and custom theme.</p>
+            <div class="job-skills">
+                <span class="job-skill">WordPress</span>
+                <span class="job-skill">WooCommerce</span>
+                <span class="job-skill">PHP</span>
+                <span class="job-skill">CSS</span>
+            </div>
+            <div class="job-footer">
+                <span><i class="far fa-clock me-2"></i>Posted 5 hours ago</span>
+                <span><i class="fas fa-users me-2"></i>8 Proposals</span>
+                <a href="javascript:void(0)" class="apply-btn" onclick="applyForJob(2); event.cancelBubble=true; event.stopPropagation();">Apply Now</a>
+            </div>
+        </div>
+        
+        <div class="job-card" onclick="viewJobDetails(3)">
+            <div class="job-header">
+                <h4 class="job-title">UI/UX Designer for Mobile App</h4>
+                <span class="job-budget">$1000-1500</span>
+            </div>
+            <div class="job-company"><i class="fas fa-building me-2"></i>AppWorks Studio</div>
+            <p class="job-description">Seeking a talented UI/UX designer to create beautiful and intuitive designs for a fitness app.</p>
+            <div class="job-skills">
+                <span class="job-skill">Figma</span>
+                <span class="job-skill">UI Design</span>
+                <span class="job-skill">Wireframing</span>
+                <span class="job-skill">Prototyping</span>
+            </div>
+            <div class="job-footer">
+                <span><i class="far fa-clock me-2"></i>Posted 1 day ago</span>
+                <span><i class="fas fa-users me-2"></i>15 Proposals</span>
+                <a href="javascript:void(0)" class="apply-btn" onclick="applyForJob(3); event.cancelBubble=true; event.stopPropagation();">Apply Now</a>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="javascript:void(0)" class="btn btn-outline-primary btn-lg" onclick="viewAllJobs()">View All Jobs</a>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works">
+    <div class="container">
+        <h2 class="section-title text-center">How It Works</h2>
+        <p class="section-subtitle text-center">Get started in three simple steps</p>
+        
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h4 class="step-title">Create Account</h4>
+                    <p class="step-description">Sign up as a client or freelancer in minutes. It's free and easy.</p>
+                    <a href="javascript:void(0)" class="btn btn-outline-primary mt-3" onclick="openAuthModal('signup')">Sign Up Now</a>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h4 class="step-title">Post or Find Work</h4>
+                    <p class="step-description">Post your project or browse through thousands of opportunities.</p>
+                    <a href="javascript:void(0)" class="btn btn-outline-primary mt-3" onclick="scrollToSection('jobs')">Find Work</a>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h4 class="step-title">Get Results</h4>
+                    <p class="step-description">Collaborate, deliver quality work, and get paid securely.</p>
+                    <a href="javascript:void(0)" class="btn btn-outline-primary mt-3" onclick="scrollToSection('freelancers')">Hire Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials-section">
+    <div class="container">
+        <h2 class="section-title text-center">What Our Users Say</h2>
+        <p class="section-subtitle text-center">Success stories from our community</p>
+        
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Found an amazing developer for my startup within 24 hours. The quality of work exceeded my expectations!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/3.jpg" alt="Author" class="testimonial-avatar">
+                        <div>
+                            <div class="testimonial-name">David Smith</div>
+                            <div class="testimonial-title">Startup Founder</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"As a freelancer, I've found consistent work and great clients. The platform is easy to use and payments are secure."</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/3.jpg" alt="Author" class="testimonial-avatar">
+                        <div>
+                            <div class="testimonial-name">Emma Wilson</div>
+                            <div class="testimonial-title">UI Designer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The support team is fantastic. They helped me find the right freelancer for my complex project. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/4.jpg" alt="Author" class="testimonial-avatar">
+                        <div>
+                            <div class="testimonial-name">Michael Chen</div>
+                            <div class="testimonial-title">Tech Lead</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Section -->
+<section id="pricing" class="pricing-section">
+    <div class="container">
+        <h2 class="section-title text-center">Pricing Plans</h2>
+        <p class="section-subtitle text-center">Choose the perfect plan for your needs</p>
+        
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="pricing-card">
+                    <h4 class="pricing-name">Basic</h4>
+                    <div class="pricing-price">$0 <small>/ month</small></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> 5 Proposals/month</li>
+                        <li><i class="fas fa-check"></i> Basic Support</li>
+                        <li><i class="fas fa-check"></i> View Projects</li>
+                        <li><i class="fas fa-check"></i> 2% Transaction Fee</li>
+                    </ul>
+                    <a href="javascript:void(0)" class="btn btn-outline-primary choose-plan-btn" onclick="choosePlan('basic')">Get Started</a>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="pricing-card popular">
+                    <span class="popular-badge">Most Popular</span>
+                    <h4 class="pricing-name">Professional</h4>
+                    <div class="pricing-price">$19 <small>/ month</small></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Unlimited Proposals</li>
+                        <li><i class="fas fa-check"></i> Priority Support</li>
+                        <li><i class="fas fa-check"></i> Featured Profile</li>
+                        <li><i class="fas fa-check"></i> 1% Transaction Fee</li>
+                        <li><i class="fas fa-check"></i> Analytics Dashboard</li>
+                    </ul>
+                    <a href="javascript:void(0)" class="btn btn-primary choose-plan-btn" onclick="choosePlan('professional')">Get Started</a>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="pricing-card">
+                    <h4 class="pricing-name">Business</h4>
+                    <div class="pricing-price">$49 <small>/ month</small></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> All Professional Features</li>
+                        <li><i class="fas fa-check"></i> Dedicated Account Manager</li>
+                        <li><i class="fas fa-check"></i> 0% Transaction Fee</li>
+                        <li><i class="fas fa-check"></i> API Access</li>
+                        <li><i class="fas fa-check"></i> Team Collaboration</li>
+                    </ul>
+                    <a href="javascript:void(0)" class="btn btn-outline-primary choose-plan-btn" onclick="choosePlan('business')">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <h2 class="cta-title">Ready to Start Your Project?</h2>
+        <p class="cta-text">Join thousands of satisfied clients and freelancers on our platform</p>
+        <div class="cta-buttons">
+            <a href="javascript:void(0)" class="btn-white" onclick="openAuthModal('signup')">Post a Project</a>
+            <a href="javascript:void(0)" class="btn-outline-white" onclick="openAuthModal('signup')">Become a Freelancer</a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer id="contact" class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <h5>FreelancePro</h5>
+                <p class="small">Connecting talented freelancers with amazing clients worldwide. Your success is our mission.</p>
+                <div class="social-icons">
+                    <a href="javascript:void(0)" class="facebook" onclick="openSocial('facebook')"><i class="fab fa-facebook-f"></i></a>
+                    <a href="javascript:void(0)" class="twitter" onclick="openSocial('twitter')"><i class="fab fa-twitter"></i></a>
+                    <a href="javascript:void(0)" class="linkedin" onclick="openSocial('linkedin')"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="javascript:void(0)" class="instagram" onclick="openSocial('instagram')"><i class="fab fa-instagram"></i></a>
+                    <a href="javascript:void(0)" class="youtube" onclick="openSocial('youtube')"><i class="fab fa-youtube"></i></a>
+                    <a href="javascript:void(0)" class="github" onclick="openSocial('github')"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+            <div class="col-md-2 mb-4">
+                <h5>For Clients</h5>
+                <ul class="footer-links">
+                    <li><a href="javascript:void(0)" onclick="howToHire()">How to Hire</a></li>
+                    <li><a href="javascript:void(0)" onclick="openAuthModal('signup')">Post a Project</a></li>
+                    <li><a href="javascript:void(0)" onclick="scrollToSection('freelancers')">Find Freelancers</a></li>
+                    <li><a href="javascript:void(0)" onclick="projectManagement()">Project Management</a></li>
+                    <li><a href="javascript:void(0)" onclick="clientReviews()">Client Reviews</a></li>
+                </ul>
+            </div>
+            <div class="col-md-2 mb-4">
+                <h5>For Freelancers</h5>
+                <ul class="footer-links">
+                    <li><a href="javascript:void(0)" onclick="howItWorks()">How It Works</a></li>
+                    <li><a href="javascript:void(0)" onclick="scrollToSection('jobs')">Find Work</a></li>
+                    <li><a href="javascript:void(0)" onclick="successStories()">Success Stories</a></li>
+                    <li><a href="javascript:void(0)" onclick="freelancerResources()">Freelancer Resources</a></li>
+                    <li><a href="javascript:void(0)" onclick="earnings()">Earnings</a></li>
+                </ul>
+            </div>
+            <div class="col-md-2 mb-4">
+                <h5>Company</h5>
+                <ul class="footer-links">
+                    <li><a href="javascript:void(0)" onclick="aboutUs()">About Us</a></li>
+                    <li><a href="javascript:void(0)" onclick="careers()">Careers</a></li>
+                    <li><a href="javascript:void(0)" onclick="blog()">Blog</a></li>
+                    <li><a href="javascript:void(0)" onclick="press()">Press</a></li>
+                    <li><a href="javascript:void(0)" onclick="scrollToSection('contact')">Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-md-2 mb-4">
+                <h5>Support</h5>
+                <ul class="footer-links">
+                    <li><a href="javascript:void(0)" onclick="helpCenter()">Help Center</a></li>
+                    <li><a href="javascript:void(0)" onclick="safetyCenter()">Safety Center</a></li>
+                    <li><a href="javascript:void(0)" onclick="community()">Community</a></li>
+                    <li><a href="javascript:void(0)" onclick="termsOfService()">Terms of Service</a></li>
+                    <li><a href="javascript:void(0)" onclick="privacyPolicy()">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-md-8">
+                <h5>Subscribe to Our Newsletter</h5>
+                <p class="small">Get the latest updates on new features and opportunities</p>
+            </div>
+            <div class="col-md-4">
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Your Email" id="newsletterEmail">
+                    <button onclick="subscribeNewsletter()">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        
+        <hr class="mt-4">
+        
+        <div class="footer-bottom">
+            <p class="small mb-0">&copy; 2024 FreelancePro. All rights reserved.</p>
+            <div class="mt-2">
+                <a href="javascript:void(0)" onclick="termsOfService()">Terms</a> | 
+                <a href="javascript:void(0)" onclick="privacyPolicy()">Privacy</a> | 
+                <a href="javascript:void(0)" onclick="cookies()">Cookies</a> | 
+                <a href="javascript:void(0)" onclick="sitemap()">Sitemap</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Auth Modal -->
+<div class="modal fade" id="authModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="authModalTitle">Welcome to FreelancePro</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="auth-tabs">
+                    <div class="auth-tab active" onclick="switchAuthTab('login')">Login</div>
+                    <div class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</div>
+                </div>
+                
+                <div id="loginForm" class="auth-form">
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" placeholder="Enter your email" id="loginEmail">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" placeholder="Enter your password" id="loginPassword">
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="remember">
+                        <label class="form-check-label" for="remember">Remember me</label>
+                    </div>
+                    <div class="text-end mb-3">
+                        <a href="javascript:void(0)" onclick="forgotPassword()">Forgot Password?</a>
+                    </div>
+                    <button class="btn btn-primary w-100" onclick="login()">Login</button>
+                </div>
+                
+                <div id="signupForm" class="auth-form" style="display: none;">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">First Name</label>
+                            <input type="text" class="form-control" placeholder="First name" id="firstName">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" class="form-control" placeholder="Last name" id="lastName">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" placeholder="Enter your email" id="signupEmail">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" placeholder="Create password" id="signupPassword">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">I am a</label>
+                        <select class="form-select" id="userType">
+                            <option value="client">Client</option>
+                            <option value="freelancer">Freelancer</option>
+                        </select>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="terms">
+                        <label class="form-check-label" for="terms">I agree to the <a href="javascript:void(0)" onclick="termsOfService()">Terms and Conditions</a></label>
+                    </div>
+                    <button class="btn btn-primary w-100" onclick="signup()">Sign Up</button>
+                </div>
+                
+                <div class="text-center mt-3">
+                    <p>Or continue with</p>
+                    <div class="social-login">
+                        <a href="javascript:void(0)" class="social-login-btn" onclick="socialLogin('google')"><i class="fab fa-google"></i></a>
+                        <a href="javascript:void(0)" class="social-login-btn" onclick="socialLogin('facebook')"><i class="fab fa-facebook-f"></i></a>
+                        <a href="javascript:void(0)" class="social-login-btn" onclick="socialLogin('linkedin')"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="javascript:void(0)" class="social-login-btn" onclick="socialLogin('github')"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast-notification" id="toast">
+    <i class="fas fa-check-circle text-success me-2"></i>
+    <span id="toastMessage">Welcome to FreelancePro!</span>
+</div>
+
+<script>
+    // Smooth scroll to section
+    function scrollToSection(sectionId) {
+        const element = document.getElementById(sectionId);
+        if (element) {
+            element.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+            
+            // Update active link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('onclick') && link.getAttribute('onclick').includes(sectionId)) {
+                    link.classList.add('active');
+                }
+            });
+            
+            showNotification(`Navigating to ${sectionId.charAt(0).toUpperCase() + sectionId.slice(1)}`);
+        }
+    }
+
+    // Scroll to top
+    function scrollToTop() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+
+    // Open auth modal
+    function openAuthModal(type) {
+        const modalElement = document.getElementById('authModal');
+        const modal = new bootstrap.Modal(modalElement);
+        modal.show();
+        switchAuthTab(type);
+        showNotification(`Please ${type} to continue`);
+    }
+
+    // Switch auth tabs
+    function switchAuthTab(tab) {
+        const tabs = document.querySelectorAll('.auth-tab');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const modalTitle = document.getElementById('authModalTitle');
+        
+        if (tab === 'login') {
+            tabs[0].classList.add('active');
+            tabs[1].classList.remove('active');
+            loginForm.style.display = 'block';
+            signupForm.style.display = 'none';
+            if (modalTitle) modalTitle.textContent = 'Login to FreelancePro';
+        } else {
+            tabs[1].classList.add('active');
+            tabs[0].classList.remove('active');
+            signupForm.style.display = 'block';
+            loginForm.style.display = 'none';
+            if (modalTitle) modalTitle.textContent = 'Create an Account';
+        }
+    }
+
+    // Login function
+    function login() {
+        const email = document.getElementById('loginEmail')?.value;
+        const password = document.getElementById('loginPassword')?.value;
+        
+        if (!email || !password) {
+            showNotification('Please fill in all fields');
+            return;
+        }
+        
+        showNotification('Login successful! Welcome back.');
+        setTimeout(() => {
+            const modal = bootstrap.Modal.getInstance(document.getElementById('authModal'));
+            if (modal) modal.hide();
+        }, 1500);
+    }
+
+    // Signup function
+    function signup() {
+        const firstName = document.getElementById('firstName')?.value;
+        const lastName = document.getElementById('lastName')?.value;
+        const email = document.getElementById('signupEmail')?.value;
+        const password = document.getElementById('signupPassword')?.value;
+        
+        if (!firstName || !lastName || !email || !password) {
+            showNotification('Please fill in all fields');
+            return;
+        }
+        
+        showNotification(`Account created successfully! Welcome, ${firstName}`);
+        setTimeout(() => {
+            const modal = bootstrap.Modal.getInstance(document.getElementById('authModal'));
+            if (modal) modal.hide();
+        }, 1500);
+    }
+
+    // Social login
+    function socialLogin(platform) {
+        showNotification(`Connecting with ${platform}...`);
+        setTimeout(() => {
+            showNotification(`Successfully logged in with ${platform}`);
+            const modal = bootstrap.Modal.getInstance(document.getElementById('authModal'));
+            if (modal) modal.hide();
+        }, 1500);
+    }
+
+    // Forgot password
+    function forgotPassword() {
+        showNotification('Password reset link sent to your email');
+    }
+
+    // View category
+    function viewCategory(category) {
+        showNotification(`Viewing ${category} category`);
+        scrollToSection('freelancers');
+    }
+
+    // View all categories
+    function viewAllCategories() {
+        showNotification('Viewing all categories');
+        scrollToSection('categories');
+    }
+
+    // View freelancer profile
+    function viewFreelancerProfile(id) {
+        showNotification(`Viewing freelancer profile #${id}`);
+    }
+
+    // View all freelancers
+    function viewAllFreelancers() {
+        showNotification('Viewing all freelancers');
+        scrollToSection('freelancers');
+    }
+
+    // View job details
+    function viewJobDetails(id) {
+        showNotification(`Viewing job details #${id}`);
+    }
+
+    // Apply for job
+    function applyForJob(id) {
+        showNotification(`Application submitted for job #${id}`);
+    }
+
+    // View all jobs
+    function viewAllJobs() {
+        showNotification('Viewing all jobs');
+        scrollToSection('jobs');
+    }
+
+    // Search jobs
+    function searchJobs() {
+        const searchTerm = document.getElementById('searchInput')?.value;
+        if (searchTerm) {
+            showNotification(`Searching for "${searchTerm}"...`);
+        } else {
+            showNotification('Please enter a search term');
+        }
+    }
+
+    // Choose plan
+    function choosePlan(plan) {
+        showNotification(`You selected the ${plan} plan. Redirecting to checkout...`);
+    }
+
+    // Open social media
+    function openSocial(platform) {
+        const urls = {
+            facebook: 'https://facebook.com/freelancepro',
+            twitter: 'https://twitter.com/freelancepro',
+            linkedin: 'https://linkedin.com/company/freelancepro',
+            instagram: 'https://instagram.com/freelancepro',
+            youtube: 'https://youtube.com/freelancepro',
+            github: 'https://github.com/freelancepro'
+        };
+        window.open(urls[platform], '_blank');
+        showNotification(`Following us on ${platform}`);
+    }
+
+    // Subscribe to newsletter
+    function subscribeNewsletter() {
+        const email = document.getElementById('newsletterEmail')?.value;
+        if (email) {
+            showNotification(`Subscribed with ${email}`);
+            document.getElementById('newsletterEmail').value = '';
+        } else {
+            showNotification('Please enter your email');
+        }
+    }
+
+    // Footer link functions
+    function howToHire() { showNotification('How to Hire guide - Coming soon'); }
+    function projectManagement() { showNotification('Project Management tools - Coming soon'); }
+    function clientReviews() { showNotification('Client Reviews - Coming soon'); }
+    function howItWorks() { showNotification('How It Works guide - Coming soon'); }
+    function successStories() { showNotification('Success Stories - Coming soon'); }
+    function freelancerResources() { showNotification('Freelancer Resources - Coming soon'); }
+    function earnings() { showNotification('Earnings calculator - Coming soon'); }
+    function aboutUs() { showNotification('About FreelancePro - Coming soon'); }
+    function careers() { showNotification('Careers at FreelancePro - Coming soon'); }
+    function blog() { window.open('https://blog.freelancepro.com', '_blank'); showNotification('Opening blog'); }
+    function press() { showNotification('Press releases - Coming soon'); }
+    function helpCenter() { showNotification('Help Center - Coming soon'); }
+    function safetyCenter() { showNotification('Safety Center - Coming soon'); }
+    function community() { showNotification('Community forum - Coming soon'); }
+    function termsOfService() { showNotification('Terms of Service - Coming soon'); }
+    function privacyPolicy() { showNotification('Privacy Policy - Coming soon'); }
+    function cookies() { showNotification('Cookie Policy - Coming soon'); }
+    function sitemap() { showNotification('Sitemap - Coming soon'); }
+
+    // Show notification
+    function showNotification(message) {
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        if (toast && toastMessage) {
+            toastMessage.textContent = message;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+    }
+
+    // Navbar scroll effect and active link highlighting
+    window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('.navbar');
+        if (navbar) {
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.boxShadow = 'none';
+            }
+        }
+
+        // Active link highlighting
+        const sections = ['home', 'freelancers', 'jobs', 'categories', 'pricing', 'contact'];
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        sections.forEach(section => {
+            const element = document.getElementById(section);
+            if (element) {
+                const sectionTop = element.offsetTop - 100;
+                const sectionBottom = sectionTop + element.offsetHeight;
+                
+                if (window.scrollY >= sectionTop && window.scrollY < sectionBottom) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('onclick') && link.getAttribute('onclick').includes(section)) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            }
+        });
+    });
+
+    // Welcome message on load
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(() => {
+            showNotification('Welcome to FreelancePro! Find your next opportunity.');
+        }, 1000);
+    });
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

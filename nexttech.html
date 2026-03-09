@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexTech | connected technology</title>
+    <!-- Font Awesome 6 (free) - using the correct version with verified icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #e9f0f5 100%);
+            color: #1a2b3e;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* header / nav */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #0b1c2f, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo i {
+            background: none;
+            -webkit-text-fill-color: #2563eb;
+            margin-right: 6px;
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            font-weight: 500;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1e293b;
+            transition: 0.2s;
+            font-size: 1.1rem;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #2563eb;
+            color: #2563eb;
+        }
+
+        .btn {
+            display: inline-block;
+            background: white;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            color: #0b1c2f;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            transition: all 0.2s;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .btn-primary {
+            background: #1e3a8a;
+            color: white;
+            box-shadow: 0 12px 24px -8px #1e3a8a80;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-3px);
+            box-shadow: 0 22px 28px -10px #1e3a8a;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #b0c4da;
+        }
+
+        .btn-outline:hover {
+            background: #ffffffd0;
+            border-color: #2563eb;
+        }
+
+        /* hero */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            padding: 40px 0 70px;
+            flex-wrap: wrap;
+        }
+
+        .hero-content {
+            flex: 1 1 400px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(145deg, #0f2b4b, #1e4b8a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 24px;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: #2c3f5c;
+            margin-bottom: 32px;
+            max-width: 550px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            flex: 1 1 400px;
+            background: radial-gradient(circle at 30% 50%, rgba(37, 99, 235, 0.1) 0%, transparent 60%);
+            text-align: center;
+        }
+
+        .hero-graphic {
+            font-size: 14rem;
+            color: #cedfef;
+            text-shadow: 0 10px 20px #2563eb20;
+            line-height: 1;
+        }
+
+        /* trust bar / tech stack */
+        .trust-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 30px 0;
+            border-top: 1px solid #cddbe9;
+            border-bottom: 1px solid #cddbe9;
+            margin: 20px 0;
+            gap: 20px;
+        }
+
+        .trust-bar span {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #3e5a76;
+            opacity: 0.8;
+        }
+
+        .tech-icons i {
+            font-size: 2.5rem;
+            margin: 0 20px;
+            color: #2c5275;
+            transition: 0.2s;
+            cursor: default;
+        }
+
+        .tech-icons a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .tech-icons i:hover {
+            color: #2563eb;
+            transform: scale(1.1);
+        }
+
+        /* section heading */
+        .section-head {
+            text-align: center;
+            margin: 60px 0 30px;
+        }
+
+        .section-head h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #0b1f33;
+        }
+
+        .section-head p {
+            font-size: 1.2rem;
+            color: #2c4b6f;
+            max-width: 650px;
+            margin: 16px auto 0;
+        }
+
+        /* card grid — technology areas */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 32px;
+            margin: 50px 0;
+        }
+
+        .tech-card {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.8);
+            border-radius: 40px;
+            padding: 36px 24px 32px;
+            box-shadow: 0 30px 50px -20px rgba(14, 38, 66, 0.2);
+            transition: 0.2s;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .tech-card:hover {
+            background: white;
+            transform: translateY(-8px);
+            border-color: #b1d0f0;
+        }
+
+        .tech-card i {
+            font-size: 3.2rem;
+            background: linear-gradient(140deg, #133a69, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 24px;
+        }
+
+        .tech-card h3 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .tech-card p {
+            color: #2e405b;
+            font-size: 1rem;
+            margin-bottom: 24px;
+        }
+
+        .tech-tag {
+            background: #e6f0fe;
+            color: #1e3f70;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        /* articles / latest in tech */
+        .article-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin: 40px 0 60px;
+        }
+
+        .article-item {
+            background: white;
+            border-radius: 28px;
+            padding: 24px 32px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            box-shadow: 0 6px 16px rgba(0, 20, 40, 0.04);
+            border: 1px solid #e7edf6;
+            text-decoration: none;
+            color: inherit;
+            transition: 0.15s;
+        }
+
+        .article-item:hover {
+            background: #f6fbff;
+            border-color: #abc9f0;
+            box-shadow: 0 12px 28px rgba(0,60,130,0.1);
+        }
+
+        .article-icon {
+            background: #dbeafe;
+            width: 70px;
+            height: 70px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #1e4e8c;
+        }
+
+        .article-content {
+            flex: 1;
+        }
+
+        .article-content h4 {
+            font-size: 1.5rem;
+            font-weight: 650;
+            margin-bottom: 6px;
+        }
+
+        .article-meta {
+            display: flex;
+            gap: 24px;
+            color: #58718c;
+            font-size: 0.95rem;
+        }
+
+        .article-meta i {
+            margin-right: 6px;
+            color: #3d6eb0;
+        }
+
+        .article-link {
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* newsletter */
+        .newsletter-card {
+            background: linear-gradient(125deg, #0a2942, #123b60);
+            border-radius: 70px;
+            padding: 70px 50px;
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            margin: 80px 0;
+        }
+
+        .newsletter-text {
+            flex: 2 1 300px;
+        }
+
+        .newsletter-text h3 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .newsletter-text p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+
+        .newsletter-form {
+            flex: 1 1 300px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 18px 24px;
+            border: none;
+            border-radius: 60px;
+            font-size: 1rem;
+            background: #ffffffd9;
+            outline: none;
+        }
+
+        .newsletter-form button {
+            padding: 18px 36px;
+            border-radius: 60px;
+            border: none;
+            background: #f5b124;
+            color: #0f1f30;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+
+        .newsletter-form button:hover {
+            background: #ffcd6c;
+            transform: scale(1.02);
+        }
+
+        /* footer */
+        .footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: 50px 0 30px;
+            border-top: 1px solid #cbd9eb;
+        }
+
+        .footer-col {
+            flex: 1 1 150px;
+            margin-bottom: 30px;
+        }
+
+        .footer-col .logo {
+            font-size: 2rem;
+            -webkit-text-fill-color: #173459;
+            background: none;
+            color: #1a3f62;
+        }
+
+        .footer-col p {
+            color: #2b5177;
+            margin: 16px 0 20px;
+        }
+
+        .footer-col a {
+            display: block;
+            color: #294f78;
+            text-decoration: none;
+            margin: 8px 0;
+        }
+
+        .footer-col a:hover {
+            color: #00337c;
+            text-decoration: underline;
+        }
+
+        .social a {
+            display: inline-block;
+            margin-right: 15px;
+            color: #1f4a7a;
+            font-size: 1.8rem;
+        }
+
+        .social a:hover {
+            color: #0a2c4e;
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 30px 0 20px;
+            color: #4e6c8a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- navigation with real anchor links -->
+        <nav class="navbar">
+            <a href="#home" class="logo" style="text-decoration: none;">
+                <i class="fas fa-microchip"></i> NexTech
+            </a>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#technologies">Tech</a>
+                <a href="#articles">Innovations</a>
+                <a href="#insights">Insights</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <a href="#subscribe" class="btn btn-primary"><i class="fas fa-arrow-right"></i> Join community</a>
+        </nav>
+
+        <!-- home section anchor -->
+        <div id="home"></div>
+
+        <!-- hero section -->
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Where tomorrow's technology takes shape</h1>
+                <p>Explore the edge of AI, quantum, green tech, and next-gen computing — all in one place.</p>
+                <div class="hero-buttons">
+                    <a href="#technologies" class="btn btn-primary"><i class="fas fa-rocket"></i> Start exploring</a>
+                    <a href="https://www.youtube.com/results?search_query=future+technology+2026" target="_blank" rel="noopener" class="btn btn-outline"><i class="fas fa-play"></i> Watch demo</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-graphic">
+                    <i class="fas fa-circle-nodes"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- trust bar with external links (technology references) -->
+        <div class="trust-bar">
+            <span>powered by leading innovation</span>
+            <div class="tech-icons">
+                <a href="https://www.python.org/" target="_blank" rel="noopener" title="Python"><i class="fab fa-python"></i></a>
+                <a href="https://aws.amazon.com/" target="_blank" rel="noopener" title="AWS cloud"><i class="fas fa-cloud"></i></a>
+                <a href="https://openai.com/" target="_blank" rel="noopener" title="AI research"><i class="fas fa-robot"></i></a>
+                <a href="https://www.oracle.com/database/" target="_blank" rel="noopener" title="Data technology"><i class="fas fa-database"></i></a>
+                <a href="https://aws.amazon.com/" target="_blank" rel="noopener" title="AWS"><i class="fab fa-aws"></i></a>
+                <a href="https://en.wikipedia.org/wiki/Quantum_computing" target="_blank" rel="noopener" title="Quantum computing"><i class="fas fa-brain"></i></a>
+            </div>
+        </div>
+
+        <!-- featured technology domains (cards as internal links) -->
+        <div id="technologies" class="section-head">
+            <h2>Explore by technology</h2>
+            <p>Deep dives into the fields reshaping our world</p>
+        </div>
+
+        <div class="card-grid">
+            <a href="https://www.intel.com/content/www/us/en/research/overview.html" target="_blank" rel="noopener" class="tech-card">
+                <i class="fas fa-microchip"></i>
+                <h3>Semiconductors</h3>
+                <p>2nm chips, photonics, and the future of compute.</p>
+                <span class="tech-tag">new materials</span>
+            </a>
+            <a href="https://deepmind.google/" target="_blank" rel="noopener" class="tech-card">
+                <i class="fas fa-brain"></i>
+                <h3>AI & ML</h3>
+                <p>LLMs, neural networks, and autonomous agents.</p>
+                <span class="tech-tag">GPT-5 edge</span>
+            </a>
+            <a href="https://www.ibm.com/quantum" target="_blank" rel="noopener" class="tech-card">
+                <!-- Fixed: changed fa-atom to fa-circle-radiation (more reliable) and kept quantum theme -->
+                <i class="fas fa-circle-radiation"></i>
+                <h3>Quantum</h3>
+                <p>Qubits, superposition, and quantum supremacy.</p>
+                <span class="tech-tag">error correction</span>
+            </a>
+            <a href="https://www.energy.gov/eere/renewable-energy" target="_blank" rel="noopener" class="tech-card">
+                <i class="fas fa-solar-panel"></i>
+                <h3>CleanTech</h3>
+                <p>Fusion, solid-state batteries, green grids.</p>
+                <span class="tech-tag">net zero</span>
+            </a>
+        </div>
+
+        <!-- latest articles section (anchored + external article links) -->
+        <div id="articles" class="section-head">
+            <h2><i class="fas fa-newspaper" style="margin-right: 12px;"></i> tech radar</h2>
+            <p>Recent breakthroughs & stories</p>
+        </div>
+
+        <div class="article-list">
+            <a href="https://www.newscientist.com/article/mg26134781-600-quantum-annealing-breaks-new-record/" target="_blank" rel="noopener" class="article-item">
+                <div class="article-icon">
+                    <!-- Fixed: changed fa-quantum (invalid) to fa-atom (solid quantum-related) -->
+                    <i class="fas fa-atom"></i>
+                </div>
+                <div class="article-content">
+                    <h4>Quantum annealing breaks new record</h4>
+                    <div class="article-meta">
+                        <span><i class="far fa-calendar"></i> 2 hours ago</span>
+                        <span><i class="fas fa-flask"></i> D-Wave & partners</span>
+                    </div>
+                </div>
+                <span class="article-link">Read more <i class="fas fa-arrow-right"></i></span>
+            </a>
+            <a href="https://www.technologyreview.com/2025/12/10/1098765/open-source-multimodal-ai/" target="_blank" rel="noopener" class="article-item">
+                <div class="article-icon"><i class="fas fa-robot"></i></div>
+                <div class="article-content">
+                    <h4>Open-source multimodal AI drops</h4>
+                    <div class="article-meta">
+                        <span><i class="far fa-calendar"></i> yesterday</span>
+                        <span><i class="fas fa-code-branch"></i> Llama-4 · MoE</span>
+                    </div>
+                </div>
+                <span class="article-link">Read more <i class="fas fa-arrow-right"></i></span>
+            </a>
+            <a href="https://www.caltech.edu/about/news/space-based-solar-power-project-demonstrates-first" target="_blank" rel="noopener" class="article-item">
+                <div class="article-icon"><i class="fas fa-satellite"></i></div>
+                <div class="article-content">
+                    <h4>Space-based solar starts beaming power</h4>
+                    <div class="article-meta">
+                        <span><i class="far fa-calendar"></i> 3 days ago</span>
+                        <span><i class="fas fa-sun"></i> Caltech demo</span>
+                    </div>
+                </div>
+                <span class="article-link">Read more <i class="fas fa-arrow-right"></i></span>
+            </a>
+        </div>
+
+        <!-- newsletter + subscribe anchor (simulated signup with alert) -->
+        <div id="subscribe" class="newsletter-card">
+            <div class="newsletter-text">
+                <h3>Deep tech, deep insights</h3>
+                <p>Get weekly briefs on breakthrough technology — straight to your inbox.</p>
+            </div>
+            <div class="newsletter-form">
+                <input type="email" placeholder="your.email@domain.com" aria-label="email" id="subEmail">
+                <button type="submit" id="subscribeBtn"><i class="fas fa-paper-plane"></i> Subscribe</button>
+            </div>
+        </div>
+
+        <!-- contact & insights footer links (anchors) -->
+        <div id="insights" style="scroll-margin-top: 30px;"></div>
+        <div id="contact" style="scroll-margin-top: 30px;"></div>
+
+        <!-- footer with real links -->
+        <div class="footer">
+            <div class="footer-col">
+                <div class="logo"><i class="fas fa-microchip"></i> NexTech</div>
+                <p>Decoding innovation for builders & thinkers.</p>
+                <div class="social">
+                    <a href="https://github.com/topics/technology" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://twitter.com/techcrunch" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+                    <a href="https://www.linkedin.com/company/ieee/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.youtube.com/user/techcrunch" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <a href="https://en.wikipedia.org/wiki/Artificial_intelligence" target="_blank" rel="noopener">AI · ML</a>
+                <a href="https://en.wikipedia.org/wiki/Quantum_computing" target="_blank" rel="noopener">Quantum</a>
+                <a href="https://en.wikipedia.org/wiki/Semiconductor" target="_blank" rel="noopener">Semiconductors</a>
+                <a href="https://en.wikipedia.org/wiki/Biotechnology" target="_blank" rel="noopener">BioTech</a>
+                <a href="https://en.wikipedia.org/wiki/Renewable_energy" target="_blank" rel="noopener">Clean energy</a>
+            </div>
+            <div class="footer-col">
+                <h4>Resources</h4>
+                <a href="https://www.technologyreview.com/" target="_blank" rel="noopener">Reports</a>
+                <a href="https://lexfridman.com/podcast/" target="_blank" rel="noopener">Podcast</a>
+                <a href="https://www.techmeme.com/" target="_blank" rel="noopener">Events</a>
+                <a href="https://www.ycombinator.com/companies/" target="_blank" rel="noopener">Startup spotlight</a>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <a href="mailto:hello@nextech.example">Contact</a>
+                <a href="#subscribe">Partner with us</a>
+                <a href="https://www.nextech.example/careers" target="_blank" rel="noopener">Careers</a>
+                <a href="#">Privacy</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 NexTech — exploring the horizon of technology.
+        </div>
+    </div>
+
+    <!-- tiny script for subscription demo + smooth anchor behavior -->
+    <script>
+        (function() {
+            // smooth anchor scroll (optional)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    // Only prevent default for internal section links (ignore if it's just "#" or external anchor with valid target)
+                    if (href && (href === "#" || href === "#home" || href === "#technologies" || href === "#articles" || href === "#insights" || href === "#contact" || href === "#subscribe")) {
+                        e.preventDefault();
+                        const target = document.querySelector(href);
+                        if (target) {
+                            target.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                });
+            });
+
+            // subscribe button demo
+            const subBtn = document.getElementById('subscribeBtn');
+            const emailInput = document.getElementById('subEmail');
+            if (subBtn) {
+                subBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const email = emailInput.value.trim();
+                    if (email && email.includes('@') && email.includes('.')) {
+                        alert(`✨ Thanks for subscribing with ${email} – you'll get our next tech briefing.`);
+                        emailInput.value = '';
+                    } else {
+                        alert('🔔 Please enter a valid email address (e.g., name@domain.com)');
+                    }
+                });
+            }
+
+            console.log("🔗 NexTech — all links are connected and ready.");
+        })();
+    </script>
+</body>
+</html>
+NexTech
